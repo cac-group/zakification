@@ -44,6 +44,22 @@ Every face detected in the candidate is replaced; frames with no detected face
 pass through unchanged. Keep `--refs` photos of one person only — multiple
 photos of the same face give a more stable identity.
 
+## Requirements
+
+- **Python** 3.10 or newer (tested on 3.13).
+- **CPU** 4+ cores recommended. 8 GB RAM.
+- **Disk** about 2 GB: the swap model (529 MB), the detector pack (~280 MB,
+  auto-downloaded), and the pip packages.
+- **ffmpeg** on PATH (any version with libx264).
+- **OS**: Linux and macOS work out of the box. On Windows, install Visual C++
+  Build Tools first — the `insightface` pip package compiles native code.
+- **GPU**: not used. The script pins the CPU provider; a GPU needs edits to
+  `init_models`.
+
+Performance on the reference machine (4-core CPU, 15 GB RAM): a 35-frame,
+288×196 clip takes about 60 s (~2 frames/s). Cost scales with resolution and
+the number of faces per frame.
+
 ## Notes
 
 - `inswapper_128.onnx` is distributed by InsightFace for non-commercial
